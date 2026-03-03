@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .keyhighlight-content p{
+            margin:0px;
+        }
+
+        .keyhightlight-heading h4{
+            margin:0px;
+        }
+
+        .main-grid-keyhighlights {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .grid-highlight {
+            margin: 5px 0px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ccc;
+            display: flex;
+            gap:10px;
+        }
+
+        .keyhightlight-heading h4{
+            color:#96a6bc;
+            font-size:1.2rem;
+        }
+
+        .tick-icon img{
+            height:21px;
+            width:21px;
+            {% comment %} margin-top:10px; {% endcomment %}
+        }
+
+        .tick-icon {
+            display: flex;
+            align-items: center;
+        }
+
+        .keyhighlight-content{
+            font-size:14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container-keyhighlights">
+         <div class="main-heading">
+            <h3>Key Highlights</h3>
+         </div>
+         <div class="main-grid-keyhighlights">
+            {% if product.metafields.custom.highlight_1 != blank %}
+                <div class="grid-highlight">
+                    <div class="tick-icon"><img width="25px" height="25px" src="https://cdn.shopify.com/s/files/1/0968/1331/8422/files/checked.png?v=1772451554"></div>
+                    <div class="keyhighlight-content">
+                        {{ product.metafields.custom.highlight_1 }}
+                    </div>
+                </div>
+            {% endif %}
+            {% if product.metafields.custom.highlight_2 != blank %}
+                <div class="grid-highlight">
+                    <div class="tick-icon"><img width="25px" height="25px" src="https://cdn.shopify.com/s/files/1/0968/1331/8422/files/checked.png?v=1772451554"></div>
+                    <div class="keyhighlight-content">
+                        {{ product.metafields.custom.highlight_2 }}
+                    </div>
+                </div>
+            {% endif %}
+            {% if product.metafields.custom.highlight_3 != blank %}
+                <div class="grid-highlight">
+                    <div class="tick-icon"><img width="25px" height="25px" src="https://cdn.shopify.com/s/files/1/0968/1331/8422/files/checked.png?v=1772451554"></div>
+                    <div class="keyhighlight-content">
+                        {{ product.metafields.custom.highlight_3 }}
+                    </div>
+                </div>
+            {% endif %}
+            {% if product.metafields.custom.highlight_4 != blank %}
+                <div class="grid-highlight">
+                    <div class="tick-icon"><img width="25px" height="25px" src="https://cdn.shopify.com/s/files/1/0968/1331/8422/files/checked.png?v=1772451554"></div>
+                    <div class="keyhighlight-content">
+                        {{ product.metafields.custom.highlight_4 }}
+                    </div>
+                </div>
+            {% endif %}
+            {% if product.metafields.custom.highlight_5 != blank %}
+                <div class="grid-highlight">
+                    <div class="tick-icon"><img width="25px" height="25px" src="https://cdn.shopify.com/s/files/1/0968/1331/8422/files/checked.png?v=1772451554"></div>
+                    <div class="keyhighlight-content">
+                        {{ product.metafields.custom.highlight_5 }}
+                    </div>
+                </div>
+            {% endif %}
+         </div>
+    </div>
+</body>
+</html>

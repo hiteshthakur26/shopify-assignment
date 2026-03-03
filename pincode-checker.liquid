@@ -1,0 +1,59 @@
+<style>
+.pincode-checker {
+    display: flex;
+    max-width: 44rem;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+input#pin {
+    border: 1px solid #CCC;
+    padding: 0px 10px;
+}
+
+p#msg {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0px 0px;
+}
+
+.msg-icon{
+    vertical-align:middle;
+    margin-right:6px;
+}
+
+.input-label{
+    font-size: 14px;
+}
+</style>
+<div class="pincode-checker-main">
+    <span class="input-label">Check Pincode Availability</span>
+        <div class="pincode-checker">
+            <input type="text" id="pin" class="field__input" placeholder="Enter pincode" maxlength="6">
+            <button type="button" class="button button--primary" onclick="check()">Check</button>
+        </div>
+    <p id="msg" class="pincode-msg"></p>
+</div>
+
+<script>
+function check() {
+  var pin = document.getElementById("pin").value;
+  var msg = document.getElementById("msg");
+
+  if (pin.length != 6) {
+    msg.innerText = "Enter valid pincode";
+    return;
+  }
+
+  fetch("https://api.postalpincode.in/pincode/" + pin)
+    .then(r => r.json())
+    .then(d => {
+      if (d[0].Status == "Success") {
+        msg.innerHTML =
+          "<img class='msg-icon' src='https://cdn.shopify.com/s/files/1/0968/1331/8422/files/check.png?v=1772529595' width='20'> Delivery available";
+      } else {
+        msg.innerHTML = "<img class='msg-icon' src='https://cdn.shopify.com/s/files/1/0968/1331/8422/files/remove.png?v=1772529595' width='20'>Delivery not available";
+      }
+    });
+}
+</script>
